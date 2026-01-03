@@ -9,6 +9,7 @@ import { ConfigService } from '@nestjs/config';
 import * as bcrypt from 'bcrypt';
 import { UsersService } from '../users/users.service';
 import { OtpPurpose } from '../users/schemas/otp.schema';
+import { UserDocument } from '../users/schemas/user.schema';
 import { EmailService } from '../email';
 import {
   RegisterDto,
@@ -138,7 +139,7 @@ export class AuthService {
         : { phone: identifier, isPhoneVerified: true }),
     };
 
-    const user = await this.usersService.create(userData as any);
+    const user = await this.usersService.create(userData);
 
     const tokens = await this.generateTokens(user);
     await this.usersService.updateRefreshToken(
@@ -340,7 +341,7 @@ export class AuthService {
   }
 
   // Helper: Generate JWT tokens
-  private async generateTokens(user: any): Promise<AuthTokens> {
+  private async generateTokens(user: UserDocument): Promise<AuthTokens> {
     const payload: JwtPayload = {
       sub: user._id.toString(),
       email: user.email,
@@ -363,7 +364,7 @@ export class AuthService {
   }
 
   // Helper: Remove sensitive fields from user object
-  private sanitizeUser(user: any) {
+  private sanitizeUser(user: UserDocument) {
     const { password, refreshToken, ...sanitized } = user.toObject();
     return sanitized;
   }

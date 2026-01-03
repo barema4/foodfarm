@@ -8,6 +8,7 @@ import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { JwtAuthGuard } from './auth/guards';
 import { EmailModule } from './email';
+import { ProductsModule } from './products/products.module';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { EmailModule } from './email';
     UsersModule,
     AuthModule,
     EmailModule,
+    ProductsModule,
   ],
   controllers: [AppController],
   providers: [

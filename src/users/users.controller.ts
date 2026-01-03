@@ -29,6 +29,8 @@ import { JwtAuthGuard, RolesGuard } from '../auth/guards';
 import { CurrentUser, Roles } from '../common/decorators';
 import { Role } from '../common/enums';
 import { PaginationDto } from '../common/dto';
+import type { UserDocument } from './schemas/user.schema';
+import { Address, BusinessDetails } from './schemas/user.schema';
 
 @ApiTags('Users')
 @ApiBearerAuth()
@@ -40,7 +42,7 @@ export class UsersController {
   @Get('me')
   @ApiOperation({ summary: 'Get current user profile' })
   @ApiResponse({ status: 200, description: 'User profile retrieved' })
-  async getProfile(@CurrentUser() user: any) {
+  async getProfile(@CurrentUser() user: UserDocument) {
     return user;
   }
 
@@ -66,7 +68,7 @@ export class UsersController {
   ) {
     return this.usersService.updateBusinessDetails(
       userId.toString(),
-      businessDetailsDto as any,
+      businessDetailsDto as BusinessDetails,
     );
   }
 
@@ -74,7 +76,7 @@ export class UsersController {
   @Get('me/addresses')
   @ApiOperation({ summary: 'Get all addresses' })
   @ApiResponse({ status: 200, description: 'Addresses retrieved' })
-  async getAddresses(@CurrentUser() user: any) {
+  async getAddresses(@CurrentUser() user: UserDocument) {
     return user.addresses || [];
   }
 
@@ -85,7 +87,7 @@ export class UsersController {
     @CurrentUser('_id') userId: string,
     @Body() addressDto: AddressDto,
   ) {
-    return this.usersService.addAddress(userId.toString(), addressDto as any);
+    return this.usersService.addAddress(userId.toString(), addressDto as Address);
   }
 
   @Patch('me/addresses/:index')
@@ -99,7 +101,7 @@ export class UsersController {
     return this.usersService.updateAddress(
       userId.toString(),
       index,
-      updateAddressDto as any,
+      updateAddressDto as Partial<Address>,
     );
   }
 
