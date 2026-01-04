@@ -1,10 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document, Types } from 'mongoose';
-import {
-  ProductCategory,
-  StockStatus,
-  ProductUnit,
-} from '../../common/enums';
+import { ProductCategory, StockStatus, ProductUnit } from '../../common/enums';
 
 export type ProductDocument = Product & Document;
 

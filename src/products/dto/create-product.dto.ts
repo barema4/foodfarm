@@ -61,12 +61,16 @@ export class DosageInfoDto {
   @IsOptional()
   dilutionRatio?: string;
 
-  @ApiPropertyOptional({ example: 'Apply during early morning or late evening' })
+  @ApiPropertyOptional({
+    example: 'Apply during early morning or late evening',
+  })
   @IsString()
   @IsOptional()
   instructions?: string;
 
-  @ApiPropertyOptional({ example: ['Keep away from children', 'Store in cool dry place'] })
+  @ApiPropertyOptional({
+    example: ['Keep away from children', 'Store in cool dry place'],
+  })
   @IsArray()
   @IsString({ each: true })
   @IsOptional()
@@ -124,7 +128,9 @@ export class CreateProductDto {
   @IsNotEmpty()
   sku: string;
 
-  @ApiProperty({ example: 'Di-ammonium Phosphate (DAP) fertilizer for enhanced crop growth' })
+  @ApiProperty({
+    example: 'Di-ammonium Phosphate (DAP) fertilizer for enhanced crop growth',
+  })
   @IsString()
   @IsNotEmpty()
   description: string;
@@ -218,7 +224,9 @@ export class CreateProductDto {
   @IsOptional()
   usageInstructions?: string[];
 
-  @ApiPropertyOptional({ example: ['Avoid contact with skin', 'Wash hands after use'] })
+  @ApiPropertyOptional({
+    example: ['Avoid contact with skin', 'Wash hands after use'],
+  })
   @IsArray()
   @IsString({ each: true })
   @IsOptional()

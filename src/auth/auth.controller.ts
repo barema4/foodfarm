@@ -18,7 +18,6 @@ import {
   InitiateRegistrationDto,
   CompleteRegistrationDto,
   LoginDto,
-  RefreshTokenDto,
   RequestPasswordResetDto,
   ResetPasswordDto,
   ChangePasswordDto,

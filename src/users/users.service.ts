@@ -28,7 +28,15 @@ export class UsersService {
     isEmailVerified?: boolean;
     isPhoneVerified?: boolean;
   }): Promise<UserDocument> {
-    const { email, phone, password, role, isEmailVerified, isPhoneVerified, ...rest } = createUserData;
+    const {
+      email,
+      phone,
+      password,
+      role,
+      isEmailVerified,
+      isPhoneVerified,
+      ...rest
+    } = createUserData;
 
     // Check if user exists
     if (email) {

@@ -105,7 +105,10 @@ export class ProductsController {
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Create a new product (Admin only)' })
   @ApiResponse({ status: 201, description: 'Product created successfully' })
-  @ApiResponse({ status: 409, description: 'Product with this SKU already exists' })
+  @ApiResponse({
+    status: 409,
+    description: 'Product with this SKU already exists',
+  })
   async create(
     @Body() createProductDto: CreateProductDto,
     @CurrentUser('_id') userId: string,
@@ -125,7 +128,11 @@ export class ProductsController {
     @Body() updateProductDto: UpdateProductDto,
     @CurrentUser('_id') userId: string,
   ) {
-    return this.productsService.update(id, updateProductDto, userId?.toString());
+    return this.productsService.update(
+      id,
+      updateProductDto,
+      userId?.toString(),
+    );
   }
 
   @Patch(':id/stock')
@@ -191,7 +198,9 @@ export class ProductsController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Get low stock and out of stock products (Admin only)' })
+  @ApiOperation({
+    summary: 'Get low stock and out of stock products (Admin only)',
+  })
   @ApiResponse({ status: 200, description: 'Low stock products retrieved' })
   async getLowStock() {
     return this.productsService.getLowStockProducts();
@@ -201,7 +210,9 @@ export class ProductsController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.ADMIN)
   @ApiBearerAuth()
-  @ApiOperation({ summary: 'Get products with batches expiring soon (Admin only)' })
+  @ApiOperation({
+    summary: 'Get products with batches expiring soon (Admin only)',
+  })
   @ApiResponse({ status: 200, description: 'Expiring batches retrieved' })
   @ApiQuery({ name: 'days', required: false, example: 30 })
   async getExpiringBatches(@Query('days') days?: number) {
