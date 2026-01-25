@@ -87,7 +87,10 @@ export class UsersController {
     @CurrentUser('_id') userId: string,
     @Body() addressDto: AddressDto,
   ) {
-    return this.usersService.addAddress(userId.toString(), addressDto as Address);
+    return this.usersService.addAddress(
+      userId.toString(),
+      addressDto as Address,
+    );
   }
 
   @Patch('me/addresses/:index')

@@ -12,7 +12,10 @@ import { ProductCategory, StockStatus } from '../../common/enums';
 import { PaginationDto } from '../../common/dto';
 
 export class ProductFilterDto extends PaginationDto {
-  @ApiPropertyOptional({ enum: ProductCategory, example: ProductCategory.FERTILIZERS })
+  @ApiPropertyOptional({
+    enum: ProductCategory,
+    example: ProductCategory.FERTILIZERS,
+  })
   @IsEnum(ProductCategory)
   @IsOptional()
   category?: ProductCategory;

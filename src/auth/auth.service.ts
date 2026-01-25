@@ -365,7 +365,11 @@ export class AuthService {
 
   // Helper: Remove sensitive fields from user object
   private sanitizeUser(user: UserDocument) {
-    const { password, refreshToken, ...sanitized } = user.toObject();
+    const {
+      password: _password,
+      refreshToken: _refreshToken,
+      ...sanitized
+    } = user.toObject();
     return sanitized;
   }
 
