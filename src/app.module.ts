@@ -11,6 +11,9 @@ import { EmailModule } from './email';
 import { ProductsModule } from './products/products.module';
 import { CartModule } from './cart/cart.module';
 import { OrdersModule } from './orders/orders.module';
+import { InventoryModule } from './inventory/inventory.module';
+import { ServicesModule } from './services/services.module';
+import { DealersModule } from './dealers/dealers.module';
 
 @Module({
   imports: [
@@ -30,6 +33,9 @@ import { OrdersModule } from './orders/orders.module';
     ProductsModule,
     CartModule,
     OrdersModule,
+    InventoryModule,
+    ServicesModule,
+    DealersModule,
   ],
   controllers: [AppController],
   providers: [
