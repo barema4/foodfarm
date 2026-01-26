@@ -268,6 +268,22 @@ export class UsersService {
     return user;
   }
 
+  async updateRole(userId: string, role: Role): Promise<UserDocument> {
+    const user = await this.userModel.findById(userId);
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    // Add role if not already present
+    if (!user.roles.includes(role)) {
+      user.roles.push(role);
+      await user.save();
+    }
+
+    return user;
+  }
+
   // OTP Methods
   async createOtp(
     identifier: string,
