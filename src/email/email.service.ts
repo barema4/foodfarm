@@ -482,4 +482,29 @@ export class EmailService {
       return false;
     }
   }
+
+  /**
+   * Generic method to send email with custom content
+   * @param options - Email options including to, subject, and html content
+   * @returns Promise<boolean> - Success status
+   */
+  async sendMail(options: {
+    to: string;
+    subject: string;
+    html: string;
+  }): Promise<boolean> {
+    try {
+      await this.transporter.sendMail({
+        from: `"${this.configService.get('SMTP_FROM_NAME') || 'GoodFarm'}" <${this.configService.get('SMTP_FROM_EMAIL')}>`,
+        to: options.to,
+        subject: options.subject,
+        html: options.html,
+      });
+      this.logger.log(`Email sent to ${options.to}: ${options.subject}`);
+      return true;
+    } catch (error) {
+      this.logger.error(`Failed to send email to ${options.to}`, error);
+      return false;
+    }
+  }
 }
