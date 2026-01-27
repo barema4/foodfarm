@@ -158,8 +158,6 @@ export class DealerProfile {
 
 export const DealerProfileSchema = SchemaFactory.createForClass(DealerProfile);
 
-DealerProfileSchema.index({ dealerCode: 1 });
-DealerProfileSchema.index({ user: 1 });
 DealerProfileSchema.index({ status: 1 });
 DealerProfileSchema.index({ tier: 1 });
 DealerProfileSchema.index({ 'creditAccount.overdueAmount': 1 });
