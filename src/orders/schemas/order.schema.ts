@@ -196,6 +196,16 @@ export class Order {
 
   @Prop()
   creditDueDate?: Date;
+
+  @Prop({ default: 0 })
+  amountPaid: number;
+
+  @Prop({
+    type: String,
+    enum: ['UNPAID', 'PARTIAL', 'PAID'],
+    default: 'UNPAID',
+  })
+  creditPaymentStatus: string;
 }
 
 export const OrderSchema = SchemaFactory.createForClass(Order);
