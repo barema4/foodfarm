@@ -28,7 +28,7 @@ import {
   CancelOrderDto,
   UpdatePaymentStatusDto,
   AssignDeliveryDto,
-  AdminNotesDto,
+  OrderAdminNotesDto,
   OrderFilterDto,
 } from './dto';
 import { JwtAuthGuard, RolesGuard } from '../auth/guards';
@@ -272,7 +272,7 @@ export class OrdersController {
   @ApiResponse({ status: 200, description: 'Notes added' })
   async addAdminNotes(
     @Param('id') id: string,
-    @Body() notesDto: AdminNotesDto,
+    @Body() notesDto: OrderAdminNotesDto,
   ) {
     return this.ordersService.addAdminNotes(id, notesDto.adminNotes);
   }

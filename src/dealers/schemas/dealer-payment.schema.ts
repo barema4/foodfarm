@@ -115,7 +115,6 @@ export class DealerPayment {
 
 export const DealerPaymentSchema = SchemaFactory.createForClass(DealerPayment);
 
-DealerPaymentSchema.index({ paymentNumber: 1 });
 DealerPaymentSchema.index({ dealerProfile: 1 });
 DealerPaymentSchema.index({ dealer: 1 });
 DealerPaymentSchema.index({ status: 1 });

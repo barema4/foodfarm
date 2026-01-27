@@ -141,8 +141,6 @@ export class DealerApplication {
 export const DealerApplicationSchema =
   SchemaFactory.createForClass(DealerApplication);
 
-DealerApplicationSchema.index({ applicationNumber: 1 });
-DealerApplicationSchema.index({ user: 1 });
 DealerApplicationSchema.index({ status: 1 });
 DealerApplicationSchema.index({ businessName: 'text' });
 DealerApplicationSchema.index({ createdAt: -1 });

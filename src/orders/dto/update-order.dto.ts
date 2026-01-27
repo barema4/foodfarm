@@ -57,7 +57,7 @@ export class AssignDeliveryDto {
   trackingNumber?: string;
 }
 
-export class AdminNotesDto {
+export class OrderAdminNotesDto {
   @ApiProperty({ example: 'Customer is a regular buyer' })
   @IsString()
   adminNotes: string;
